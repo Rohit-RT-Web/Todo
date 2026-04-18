@@ -4,14 +4,15 @@ const taskList = document.getElementById("taskList");
 const taskCount = document.getElementById("taskCount");
 const clearBtn = document.getElementById("clearCompleted");
 const filterButtons = document.querySelectorAll(".filters button");
-const BASE_URL = "https://new11-1-p3ts.onrender.com/";
+
+const BASE_URL = "https://new11-1-p3ts.onrender.com";
 
 let tasks = [];
 let currentFilter = "all";
 
 // FETCH TASKS FROM DB
 async function getTasks() {
-  const res = await fetch("/api/tasks");
+  const res = await fetch(`${BASE_URL}/api/tasks`);
   tasks = await res.json();
   renderTasks();
 }
@@ -41,7 +42,7 @@ function renderTasks() {
 
     // TOGGLE
     li.querySelector(".task-text").addEventListener("click", async () => {
-      await fetch(`/api/tasks/${task._id}`, {
+      await fetch(`${BASE_URL}/api/tasks/${task._id}`, {
         method: "PUT",
       });
 
@@ -50,7 +51,7 @@ function renderTasks() {
 
     // DELETE
     li.querySelector(".delete").addEventListener("click", async () => {
-      await fetch(`/api/tasks/${task._id}`, {
+      await fetch(`${BASE_URL}/api/tasks/${task._id}`, {
         method: "DELETE",
       });
 
@@ -62,7 +63,7 @@ function renderTasks() {
       const newText = prompt("Edit task:", task.text);
 
       if (newText && newText.trim() !== "") {
-        await fetch(`/api/tasks/${task._id}`, {
+        await fetch(`${BASE_URL}/api/tasks/${task._id}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
@@ -86,7 +87,7 @@ function renderTasks() {
 addBtn.addEventListener("click", async () => {
   if (input.value.trim() === "") return;
 
-  await fetch("/api/tasks", {
+  await fetch(`${BASE_URL}/api/tasks`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -97,7 +98,6 @@ addBtn.addEventListener("click", async () => {
   });
 
   input.value = "";
-
   getTasks();
 });
 
@@ -121,7 +121,7 @@ filterButtons.forEach((btn) => {
 
 // CLEAR COMPLETED
 clearBtn.addEventListener("click", async () => {
-  await fetch("/api/tasks", {
+  await fetch(`${BASE_URL}/api/tasks`, {
     method: "DELETE",
   });
 
@@ -135,16 +135,3 @@ document.addEventListener("mousemove", (e) => {
 });
 
 getTasks();
-// const app = document.querySelector(".app");
-
-// document.addEventListener("mousemove", (e) => {
-//   const x = (window.innerWidth / 2 - e.clientX) / 25;
-//   const y = (window.innerHeight / 2 - e.clientY) / 25;
-
-//   // Card tilt
-//   app.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
-
-//   // Background move
-//   document.body.style.setProperty("--bgX", x * 5 + "px");
-//   document.body.style.setProperty("--bgY", y * 5 + "px");
-// });
