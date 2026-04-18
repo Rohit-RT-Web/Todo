@@ -1,0 +1,215 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e6e6ec;
+  position: relative;
+  perspective: 1000px;
+}
+
+.app {
+  width: 500px;
+  padding: 40px;
+  border-radius: 25px;
+  background: #e0e5ec;
+  box-shadow:
+    20px 20px 40px #a3b1c6,
+    -20px -20px 40px #ffffff;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.15s ease;
+  transform-style: preserve-3d;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Input Row */
+.input-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+input {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  outline: none;
+  background: #e0e5ec;
+  box-shadow:
+    inset 6px 6px 12px #a3b1c6,
+    inset -6px -6px 12px #ffffff;
+}
+
+#addBtn {
+  width: 55px;
+  border-radius: 15px;
+  border: none;
+  font-size: 22px;
+  background: #e0e5ec;
+  cursor: pointer;
+  box-shadow:
+    6px 6px 12px #a3b1c6,
+    -6px -6px 12px #ffffff;
+  transition: 0.2s;
+}
+
+#addBtn:active {
+  box-shadow:
+    inset 6px 6px 12px #a3b1c6,
+    inset -6px -6px 12px #ffffff;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+}
+
+.filters button,
+#clearCompleted {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #e0e5ec;
+  cursor: pointer;
+  box-shadow:
+    5px 5px 10px #a3b1c6,
+    -5px -5px 10px #ffffff;
+  font-size: 13px;
+}
+
+.filters button.active {
+  box-shadow:
+    inset 5px 5px 10px #a3b1c6,
+    inset -5px -5px 10px #ffffff;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #555;
+}
+
+/* Task List */
+ul {
+  list-style: none;
+}
+
+li {
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e0e5ec;
+  box-shadow:
+    6px 6px 12px #a3b1c6,
+    -6px -6px 12px #ffffff;
+  transition: 0.2s ease;
+}
+
+li:hover {
+  transform: translateY(-4px);
+}
+
+li.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.task-actions {
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.task-actions .edit {
+  color: #4caf50;
+}
+
+.task-actions .delete {
+  color: #f44336;
+}
+
+/* Mouse Spotlight */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 200px at var(--x, 50%) var(--y, 50%),
+    rgba(255, 255, 255, 0.5),
+    transparent 60%
+  );
+  transition: background 0.08s ease;
+  z-index: 1;
+}
+
+/* Background Ambient Glow */
+body::after {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 150, 255, 0.25), transparent 70%);
+  top: -200px;
+  left: -200px;
+  filter: blur(80px);
+  animation: ambientMove 15s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+@keyframes ambientMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(400px, 300px);
+  }
+}
+/* 
+Background depth layer body::after {
+  content: "";
+  position: fixed;
+  inset: -50px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(0, 150, 255, 0.15),
+    transparent 60%
+  );
+  transition: transform 0.2s ease;
+  z-index: 0;
+}
+
+Make sure card is above .app {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.15s ease;
+  transform-style: preserve-3d;
+} */
